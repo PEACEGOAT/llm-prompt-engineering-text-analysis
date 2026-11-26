@@ -1,0 +1,130 @@
+# LLM Prompt Engineering for Text Analysis
+
+A Google Colab notebook demonstrating prompt engineering with Google's Gemini API for two text-analysis tasks:
+
+1. Summarizing an Indonesian article in English.
+2. Analyzing customer feedback for a perfume product named Aetheria.
+
+The notebook uses prompts with explicit roles, output structure, language, length, and grounding constraints to guide the model's responses.
+
+## Project contents
+
+- `llm-prompt-engineering-text-analysis.ipynb` — main Google Colab notebook.
+- `Article.docx` — source article used for summarization.
+- `Customer Feedback.xlsx` — spreadsheet containing customer feedback.
+
+The two source files are external inputs referenced by the notebook. They must be uploaded to the Colab working directory (or their paths updated) before running the relevant cells.
+
+## Tools and libraries
+
+- Python
+- Google Gen AI SDK (`google-genai`)
+- `python-docx` for reading the article from a Word document
+- `pandas` for loading and handling the feedback spreadsheet
+- `openpyxl` for Excel support
+- `IPython.display` for displaying formatted Markdown output
+
+The notebook uses the Gemini model specified in its code: `gemini-3.5-flash`.
+
+## Workflow
+
+### 1. Environment setup
+
+Install the required packages, import the libraries, retrieve `GOOGLE_API_KEY` from Google Colab Secrets, and initialize the Gemini client.
+
+### 2. Article summarization
+
+- Read paragraphs from `Article.docx` and combine them into `article_text`.
+- Build a prompt that assigns the model the role of a professional academic text summarizer.
+- Request a bullet-point summary in English, using formal and professional language, with a maximum of 500 words.
+- Instruct the model to focus on the main ideas, key information, and conclusion, and not to add information absent from the article.
+- Send the prompt to Gemini and display the response as Markdown.
+
+The source article is titled **“Dampak Ganda E-commerce di Indonesia: Antara Pertumbuhan Ekonomi dan Kesenjangan Digital.”** It discusses the contribution of e-commerce to economic growth and MSME market access, alongside challenges involving infrastructure gaps, digital talent shortages, cybersecurity and regulation, and consumer behavior.
+
+### 3. Customer feedback analysis
+
+- Load `Customer Feedback.xlsx` with pandas.
+- The notebook reports 50 feedback entries and 2 columns.
+- Combine the numbered feedback entries into one text input.
+- Build a prompt that assigns the model the role of a professional customer feedback analyst.
+- Ask Gemini to produce four sections:
+  1. Sentiment Analysis — classify feedback as positive, negative, or neutral, count each category, and explain the overall sentiment.
+  2. Product Strengths — identify and explain strengths supported by the feedback.
+  3. Product Weaknesses — identify and explain weaknesses supported by the feedback.
+  4. Recommendations — provide at least 55 numbered, actionable recommendations covering product quality, fragrance, packaging, pricing, marketing, and customer service.
+- Display the generated analysis as Markdown.
+
+## Results recorded in the notebook
+
+### Article summary
+
+The generated English summary highlights:
+
+- E-commerce as a driver of Indonesia's digital economy and domestic consumption.
+- Greater market access and operating efficiency for micro, small, and medium enterprises (MSMEs).
+- New employment opportunities in the digital economy.
+- Uneven infrastructure and internet access, especially outside Java-Bali.
+- A shortage of skilled digital workers.
+- Cybersecurity, personal-data protection, and impulsive-buying concerns.
+- The need for more inclusive infrastructure development and digital education.
+
+### Aetheria customer feedback
+
+Gemini's generated sentiment classification reports:
+
+| Sentiment | Entries | Percentage |
+|---|---:|---:|
+| Positive | 18 | 36% |
+| Negative | 20 | 40% |
+| Neutral | 12 | 24% |
+| **Total** | **50** | **100%** |
+
+The generated analysis describes the overall sentiment as mixed and leaning slightly negative.
+
+**Strengths identified by the model** include the woody and citrus scent profile, selected base notes, suitability for office and evening occasions, visual packaging appeal, cruelty-free positioning, and some positive delivery and customer-service experiences.
+
+**Weaknesses identified by the model** include inconsistent fragrance longevity, performance in hot or humid conditions, fragile bottles and hardware issues, differences between tester and full-bottle experiences, possible irritation reported in feedback, and e-commerce or customer-support problems.
+
+The notebook's generated response contains **56 recommendations**, grouped under fragrance and product quality, packaging and hardware, pricing and product options, e-commerce and customer service, marketing and communication, and long-term quality assurance.
+
+These sentiment counts, interpretations, and recommendations are the output generated by Gemini in the notebook. They are not independently computed or validated by a separate sentiment-analysis model.
+
+## Prompt engineering techniques demonstrated
+
+- **Role prompting:** define the model as an academic summarizer or customer feedback analyst.
+- **Task specification:** state exactly what the model should produce.
+- **Output formatting:** require bullet points and named analysis sections.
+- **Constraints:** set a word limit, language, tone, and minimum recommendation count.
+- **Grounding instructions:** tell the model to rely on the supplied article or feedback and avoid unsupported claims.
+- **Context injection:** insert the extracted article text or combined feedback directly into the prompt.
+
+## How to run
+
+1. Open the notebook in Google Colab.
+2. Upload `Article.docx` and `Customer Feedback.xlsx` to the Colab session.
+3. Add a valid Google AI API key to Colab Secrets using the name `GOOGLE_API_KEY`.
+4. Confirm that the Gemini model name in the notebook is available to the API key and account.
+5. Run the notebook cells in order.
+
+If the input files are stored in a different folder, update the paths in the `Document(...)` and `pd.read_excel(...)` calls.
+
+## Limitations
+
+- The notebook depends on an external Gemini API and a valid API key.
+- The analysis is generated by an LLM, so sentiment labels, counts, interpretations, and recommendations may contain errors. The notebook does not show a separate manual validation or ground-truth comparison.
+- The sentiment counts are reported in Gemini's response rather than calculated programmatically from labeled records.
+- The recommendation list is generated from the prompt; a recommendation should be checked for feasibility and whether the feedback actually supports it.
+- The notebook reads paragraphs from the Word document. It does not demonstrate extraction of text from images, tables, or other embedded document elements.
+
+## Repository structure
+
+```text
+llm-prompt-engineering-text-analysis/
+├── llm-prompt-engineering-text-analysis.ipynb
+├── Article.docx
+├── Customer Feedback.xlsx
+└── README.md
+```
+
+If the source documents should not be committed to the repository, omit them from the repository and document how to obtain or provide them before running the notebook.
