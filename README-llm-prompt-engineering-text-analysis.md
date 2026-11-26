@@ -1,11 +1,5 @@
 # LLM Prompt Engineering for Text Analysis
 
-A Google Colab notebook demonstrating prompt engineering with Google's Gemini API for two text-analysis tasks:
-
-1. Summarizing an Indonesian article in English.
-2. Analyzing customer feedback for a perfume product named Aetheria.
-
-The notebook uses prompts with explicit roles, output structure, language, length, and grounding constraints to guide the model's responses.
 
 ## Project contents
 
